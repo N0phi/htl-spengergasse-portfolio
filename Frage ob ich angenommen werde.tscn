@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://dfrjjje4t83kv"]
+
+[ext_resource type="Script" uid="uid://ofg3gks4mmwt" path="res://ja_button.gd" id="1_jp4yq"]
+[ext_resource type="Script" uid="uid://ioahn4hhw4as" path="res://nein_button.gd" id="2_eia5h"]
+[ext_resource type="Texture2D" uid="uid://b5j1ona8cfp73" path="res://Buntes Konfetti auf transparentem Hintergrund.png" id="3_jp4yq"]
+[ext_resource type="AudioStream" uid="uid://bh78mcl1i7ug3" path="res://universfield-birthday-party-horn-250238.mp3" id="4_lpfdt"]
+[ext_resource type="AudioStream" uid="uid://c2qp8dh6dga38" path="res://studiokolomna-fast-whoosh-118248.mp3" id="5_dj1nq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6qx4q"]
+bg_color = Color(0.85430586, 0.56757206, 1, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g7b7a"]
+bg_color = Color(0, 1, 0.29748532, 0.44200003)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gyc6d"]
+bg_color = Color(1, 0.33814424, 0.51915246, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="Node2D" type="Node2D" unique_id=794378473]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1460348057]
+offset_left = -19.0
+offset_top = -15.0
+offset_right = 1147.0
+offset_bottom = 648.0
+color = Color(0.616379, 1, 0.95795196, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Frage" type="Label" parent="." unique_id=1699024801]
+offset_left = 100.0
+offset_top = 58.0
+offset_right = 1100.0
+offset_bottom = 206.0
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxFlat_6qx4q")
+text = "Werde ich angenommen?"
+metadata/_edit_use_anchors_ = true
+
+[node name="Konfetti" type="TextureRect" parent="." unique_id=356694290]
+offset_left = -198.0
+offset_top = -64.0
+offset_right = 1366.0
+offset_bottom = 942.0
+texture = ExtResource("3_jp4yq")
+
+[node name="JaButton" type="Button" parent="." unique_id=610293902]
+offset_left = 239.0
+offset_top = 313.0
+offset_right = 491.0
+offset_bottom = 486.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_g7b7a")
+text = "Ja"
+script = ExtResource("1_jp4yq")
+metadata/_edit_use_anchors_ = true
+
+[node name="NeinButton" type="Button" parent="." unique_id=1082172484]
+offset_left = 682.0
+offset_top = 318.0
+offset_right = 934.0
+offset_bottom = 491.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_gyc6d")
+text = "Nein"
+script = ExtResource("2_eia5h")
+metadata/_edit_use_anchors_ = true
+
+[node name="PartySound" type="AudioStreamPlayer2D" parent="." unique_id=2105372189]
+stream = ExtResource("4_lpfdt")
+
+[node name="fast" type="AudioStreamPlayer2D" parent="." unique_id=888326108]
+stream = ExtResource("5_dj1nq")
+
+[connection signal="pressed" from="JaButton" to="JaButton" method="_on_pressed"]
+[connection signal="mouse_entered" from="NeinButton" to="NeinButton" method="_on_mouse_entered"]
